@@ -197,9 +197,17 @@ window.ppSummaryRows = function (d) {
 
 // Send a lead to the CRM webhook, if one is set.
 window.ppSend = function (event, data) {
-  if (!window.PP_WEBHOOK) return;
   var ctx = window.PP_CTX, d = data || {};
   var lender = d.lender || (ctx.lender ? ctx.lender.name : '');
+  // Tell the page around the chat that a lead stage was reached, so the site's
+  // Google Tag Manager can record it for Google Analytics and Google Ads.
+  // Only the stage and lender name are sent, never the client's details.
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ source: 'pinpoint-pt', type: 'pt_chat_' + event, lender: lender || '', mortgageType: d.mortgageType || '' }, 'https://pinpoint.finance');
+    }
+  } catch (e) {}
+  if (!window.PP_WEBHOOK) return;
   var label = 'Product transfer chat' + (lender ? ' (' + lender + ')' : '');
   var f = {
     YourName: [d.firstName, d.lastName].filter(Boolean).join(' '),
