@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Chat: Account Number Help v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.6 Lato,Arial,sans-serif;color:#1a1a1a}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:#1F426F;color:#fff;padding:28px 0 24px;border-bottom:8px solid #28B2AA}
+header h1{margin:0 0 6px;font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.15}header p{margin:0;color:#d9e4f2}
+h2{color:#1F426F;font-size:21px;margin:28px 0 10px}
+.card{background:#f4f2e8;border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.ok{border-left:6px solid #28B2AA;background:#f4f2e8;padding:12px 16px;margin:0 0 12px;border-radius:0 12px 12px 0}
+.warn{border-left:6px solid #da1d45;background:#fde8ec;padding:12px 16px;margin:0 0 12px;border-radius:0 12px 12px 0}
+.you{border-left:6px solid #f37e21;background:#fff4e5;padding:12px 16px;margin:0 0 12px;border-radius:0 12px 12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #dfe5e6;vertical-align:top}th{color:#1F426F}
+.scroll{overflow-x:auto}code{background:#eef3f4;padding:1px 5px;border-radius:4px;font-size:14px}
+footer{margin:30px 0 20px;font-size:12px;color:#4d5b60}
+</style></head><body>
+<header><div class="wrap"><h1>PT Chat: Account Number Help</h1><p>Direct Debit tip and lender number formats for the product transfer chat. 28/11/2026, v1.0, not yet live.</p></div></header>
+<main class="wrap">
+<h2>What the chat now does</h2>
+<div class="card">When it asks for the mortgage account number, it tells the client what that lender's number usually looks like. If they tap "Don't have it to hand", it asks once more: their online banking usually shows a reference next to the mortgage Direct Debit, and that is normally the account number. It takes whatever they read out, even with extra digits on the end (Halifax adds 00 to payment references), double checks once if it looks odd, and never asks for their bank account number.</div>
+
+<h2>Lender formats added</h2>
+<p>Checked against our own FinPlan mortgage records today. Only the shape of each number was read, never the numbers.</p>
+<div class="scroll"><table><tr><th>Lender</th><th>What the chat says</th><th>Evidence</th></tr>
+<tr><td>Halifax</td><td>14 digits starting 10, or short like 10/12345678-9</td><td>FinPlan, Halifax site</td></tr>
+<tr><td>BM Solutions, Birmingham Midshires</td><td>14 digits starting 60, or short like 60/12345678-9</td><td>FinPlan (7), your note</td></tr>
+<tr><td>TSB</td><td>14 digits starting 40, or short like 40/12345678-9</td><td>FinPlan</td></tr>
+<tr><td>Nationwide</td><td>Usually 11 digits starting 7</td><td>FinPlan (12)</td></tr>
+<tr><td>Accord</td><td>10 digits ending 80</td><td>FinPlan (12 of 15), YBS site</td></tr>
+<tr><td>Virgin Money</td><td>Like 11111A-11111, older ones 8 digits</td><td>FinPlan, staff guide</td></tr>
+<tr><td>Barclays</td><td>Usually 10 digits</td><td>FinPlan</td></tr>
+<tr><td>Kensington</td><td>Usually 10 digits, often starting 91</td><td>FinPlan (8)</td></tr>
+<tr><td>Leeds BS</td><td>Usually 10 digits</td><td>FinPlan</td></tr>
+<tr><td>Bank of Ireland</td><td>Usually 10 digits starting 80</td><td>Staff guide only</td></tr>
+<tr><td>Skipton BS</td><td>Usually 9 digits, sometimes /1 on the end</td><td>FinPlan</td></tr>
+<tr><td>Aldermore</td><td>Usually 9 digits, often starting 10</td><td>FinPlan</td></tr>
+<tr><td>Vida</td><td>Usually 9 digits</td><td>FinPlan</td></tr>
+<tr><td>NatWest, HSBC, Landbay</td><td>Usually 8 digits (Landbay starting 70 or 50)</td><td>FinPlan</td></tr>
+<tr><td>Paragon</td><td>Usually 7 digits</td><td>FinPlan</td></tr>
+</table></div>
+<div class="ok">Left alone: Santander (the chat does not ask for its number), Precise (its line is being changed in the open precise-details branch), Metro and Kent Reliance (already described in the chat), and lenders with too few or messy FinPlan records: Coventry, Clydesdale, Lloyds, Newcastle, Co-op/Platform, Scottish Widows, Principality, Pepper, Gen H and the small societies.</div>
+
+<h2>Flags</h2>
+<div class="warn"><b>Kent Reliance clash.</b> The chat and staff guide say numbers start 08 or 7. Three of our four FinPlan Kent Reliance records are 10 digits starting 40. Left unchanged until checked.</div>
+<div class="warn"><b>FinPlan data is mixed.</b> Some account number fields hold application references (letter then digits) or "TBC". Formats above use the majority pattern only.</div>
+<div class="warn"><b>Open branch.</b> precise-details is still unmerged on GitHub. These files are built from main and do not touch the same lines, so both can merge.</div>
+
+<h2>Your call</h2>
+<div class="you">Upload <code>index.html</code> and <code>lenders.js</code> from this folder to a new branch on github.com (suggested name <code>account-number-help</code>) and open a PR. Nothing goes live until you say "publish and merge".</div>
+<footer>Pinpoint Commercial Finance Ltd, York Eco Business Centre, York. Authorised and regulated by the Financial Conduct Authority, FCA No. 733225. NACFB 23362. Internal change note, not a financial promotion.</footer>
+</main></body></html>
